@@ -1,0 +1,51 @@
+[
+  {
+    "source_job_id": "M-101",
+    "company": "Kaveri Fictional Systems",
+    "job_title": "Junior Backend Engineer",
+    "job_url": "https://careers.kaveri.example/jobs/M-101",
+    "location": "Bengaluru, India",
+    "work_mode": "hybrid",
+    "employment_type": "full_time",
+    "seniority": "junior",
+    "experience_min": 0,
+    "experience_max": 2,
+    "required_skills": ["JavaScript", "TypeScript", "Node.js", "PostgreSQL"],
+    "preferred_skills": ["Docker", "AWS Lambda"],
+    "education_requirements": "B.Tech in Computer Science",
+    "work_authorization": "Eligible to work in India",
+    "posted_at": "2026-12-26T09:00:00Z",
+    "description": "Batch of 2026 or 2027 graduates. Build REST APIs in Node.js, TypeScript, and PostgreSQL with Docker."
+  },
+  {
+    "source_job_id": "M-102",
+    "company": "AtlasUS Fictional Corp",
+    "job_title": "Senior Rust Infrastructure Engineer",
+    "job_url": "https://careers.atlasus.example/jobs/M-102",
+    "location": "San Francisco, US",
+    "work_mode": "onsite",
+    "employment_type": "full_time",
+    "seniority": "senior",
+    "experience_min": 5,
+    "experience_max": 9,
+    "required_skills": ["Rust", "Kubernetes"],
+    "preferred_skills": ["Terraform"],
+    "education_requirements": "Bachelor's degree in Computer Science",
+    "work_authorization": "Authorized to work in the US. No visa sponsorship available.",
+    "posted_at": "2026-12-27T09:00:00Z",
+    "description": "Requires 5+ years of production Rust and Kubernetes experience."
+  },
+  {
+    "source_job_id": "M-103",
+    "company": "Skyline Fictional Labs",
+    "job_title": "Backend Engineer (Remote)",
+    "job_url": "https://careers.skyline.example/jobs/M-103",
+    "location": "Remote",
+    "work_mode": "remote",
+    "employment_type": "full_time",
+    "required_skills": ["Node.js", "Kubernetes", "AWS S3"],
+    "preferred_skills": ["Redis"],
+    "posted_at": "2026-12-24T09:00:00Z",
+    "description": "Build scalable Node.js services with Kubernetes and AWS S3."
+  }
+]

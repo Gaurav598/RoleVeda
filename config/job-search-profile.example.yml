@@ -1,0 +1,90 @@
+# Career Agent — Synthetic Example Job Search Profile
+#
+# Safe template containing NO real personal details, names, emails, or CVs.
+# To override locally (gitignored), copy to:
+#   data/jobs/state/search-profile.yml
+#
+# Verified preferences from Phase 2's Knowledge Base (data/knowledge-base/profile.json)
+# are merged ONLY when fact.verification_status === 'verified'.
+# Pending, rejected, or needs_update facts are NEVER read into search profiles.
+
+schema_version: 1
+
+preferred_titles:
+  - Software Engineer
+  - Software Development Engineer
+  - Backend Engineer
+  - Full Stack Engineer
+  - Junior Software Engineer
+  - Associate Software Engineer
+  - Software Engineering Intern
+  - Backend Intern
+
+search_keywords:
+  - node.js
+  - typescript
+  - javascript
+  - python
+  - postgresql
+  - rest api
+  - backend
+  - full stack
+  - intern
+
+preferred_countries:
+  - India
+  - Worldwide
+  - Remote
+
+preferred_cities:
+  - Bengaluru
+  - Hyderabad
+  - Pune
+  - Mumbai
+  - Delhi NCR
+  - Noida
+  - Gurugram
+  - Chennai
+
+work_modes:
+  - remote
+  - hybrid
+  - onsite
+
+internship_or_full_time:
+  - internship
+  - full_time
+
+employment_types:
+  - internship
+  - full_time
+
+experience_min_years: 0
+experience_max_years: 3
+
+preferred_tech_stack:
+  - Node.js
+  - TypeScript
+  - JavaScript
+  - Python
+  - PostgreSQL
+  - SQL
+  - Docker
+  - Git
+  - React
+
+excluded_keywords:
+  - principal engineer
+  - staff engineer
+  - director
+  - vice president
+  - "10+ years"
+  - unpaid
+
+excluded_companies: []
+
+salary_min: null
+salary_max: null
+salary_currency: INR
+
+max_posting_age_days: 30

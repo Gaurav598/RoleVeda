@@ -1,0 +1,46 @@
+[
+  {
+    "field_id": "first_name",
+    "original_label": "First Name",
+    "required": true,
+    "input_type": "text"
+  },
+  {
+    "field_id": "last_name",
+    "original_label": "Last Name",
+    "required": true,
+    "input_type": "text"
+  },
+  {
+    "field_id": "email",
+    "original_label": "Email",
+    "required": true,
+    "input_type": "email"
+  },
+  {
+    "field_id": "phone",
+    "original_label": "Phone",
+    "required": false,
+    "input_type": "tel"
+  },
+  {
+    "field_id": "salary",
+    "original_label": "Expected Salary (CTC)",
+    "required": false,
+    "input_type": "number"
+  },
+  {
+    "field_id": "why_role",
+    "original_label": "Why this role?",
+    "required": true,
+    "input_type": "textarea",
+    "max_length": 200
+  },
+  {
+    "field_id": "race_ethnicity",
+    "original_label": "Voluntary Race / Ethnicity",
+    "required": false,
+    "input_type": "select",
+    "options": ["Decline to self-identify", "Other"]
+  }
+]

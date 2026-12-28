@@ -1,0 +1,52 @@
+{
+  "scoring_version": "1.0.0",
+  "prompt_schema_version": "1.0.0",
+  "weights": {
+    "required_skills": 35,
+    "preferred_skills": 10,
+    "relevant_experience": 20,
+    "evidence_strength": 15,
+    "role_seniority_alignment": 10,
+    "preference_alignment": 10
+  },
+  "thresholds": {
+    "excellent_match": 85,
+    "strong_match": 70,
+    "moderate_match": 55,
+    "weak_match": 0
+  },
+  "eligibility_rules": {
+    "min_verified_facts": 3,
+    "require_work_auth_match_when_stated": true,
+    "enforce_experience_max": true,
+    "enforce_employment_type": true,
+    "enforce_location_constraints": true,
+    "enforce_education": true,
+    "enforce_graduation_window": true
+  },
+  "evidence_strength_multipliers": {
+    "professional": 1.0,
+    "internship": 0.8,
+    "open_source": 0.7,
+    "project": 0.65,
+    "certification": 0.55,
+    "coursework": 0.45,
+    "unspecified": 0.5
+  },
+  "confidence_thresholds": {
+    "high_coverage_min": 80,
+    "medium_coverage_min": 55,
+    "high_min_verified_citations": 3
+  },
+  "ai": {
+    "model": "ornith-1.5:9b",
+    "num_ctx": 8192,
+    "embedding_model": "nomic-embed-text:latest",
+    "embedding_max_chars": 4500,
+    "think_for_complex": true,
+    "unload_after_batch": true,
+    "max_output_tokens": 2048,
+    "timeout_ms": 120000
+  },
+  "freshness_tiebreak_days": 30
+}

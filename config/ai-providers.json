@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "defaultProvider": "ollama",
+  "allowAutomaticFallback": false,
+  "allowCodingCliWorkflows": false,
+  "localHardwareDefaults": {
+    "primaryModel": "ornith-1.5:9b",
+    "auxiliaryModel": "nanbeige/Nanbeige4.3-3B:q4_k_m",
+    "embeddingModel": "nomic-embed-text:latest",
+    "defaultNumCtx": 8192,
+    "maxConcurrency": 1,
+    "excludedModels": [
+      "inkling-2-mini:latest"
+    ]
+  },
+  "providers": {
+    "ollama": {
+      "enabled": true,
+      "kind": "local-http",
+      "baseUrl": "http://127.0.0.1:11434",
+      "requiresCredential": false,
+      "credentialEnv": null,
+      "sourceModules": [
+        "lib/ollama-client.mjs",
+        "ollama-eval.mjs"
+      ]
+    },
+    "openai": {
+      "enabled": false,
+      "kind": "remote-api",
+      "requiresCredential": true,
+      "credentialEnv": "OPENAI_API_KEY",
+      "optionalConfigEnv": [
+        "OPENAI_BASE_URL",
+        "OPENAI_MODEL"
+      ],
+      "sourceModules": [
+        "openai-eval.mjs",
+        "openai-tailor.mjs"
+      ]
+    },
+    "gemini": {
+      "enabled": false,
+      "kind": "remote-api",
+      "requiresCredential": true,
+      "credentialEnv": "GEMINI_API_KEY",
+      "optionalConfigEnv": [
+        "GEMINI_MODEL"
+      ],
+      "sourceModules": [
+        "gemini-eval.mjs",
+        "batch-evaluate-gemini.mjs"
+      ]
+    },
+    "openrouter": {
+      "enabled": false,
+      "kind": "remote-api",
+      "requiresCredential": true,
+      "credentialEnv": "OPENROUTER_API_KEY",
+      "optionalConfigEnv": [
+        "CAREER_OPS_MODEL"
+      ],
+      "sourceModules": [
+        "openrouter-runner.mjs"
+      ]
+    },
+    "anthropic": {
+      "enabled": false,
+      "kind": "remote-api",
+      "requiresCredential": true,
+      "credentialEnv": "ANTHROPIC_API_KEY",
+      "optionalConfigEnv": [
+        "ANTHROPIC_MODEL"
+      ],
+      "sourceModules": []
+    }
+  },
+  "restrictedCodingClis": [
+    "claude",
+    "codex",
+    "gemini",
+    "kimi",
+    "opencode",
+    "pi",
+    "copilot",
+    "qwen",
+    "antigravity",
+    "grok",
+    "hermes",
+    "omp"
+  ]
+}

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="RoleVeda Logo">
+  <defs>
+    <linearGradient id="rv-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#222834"/>
+      <stop offset="55%" stop-color="#141821"/>
+      <stop offset="100%" stop-color="#0b0d12"/>
+    </linearGradient>
+    <radialGradient id="rv-glow" cx="76%" cy="22%" r="58%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rv-silver" x1="16" y1="16" x2="36" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="rv-blue" x1="28" y1="24" x2="50" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="45%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="rv-rim" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64748b" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#334155" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#rv-bg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#rv-glow)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14.5" stroke="url(#rv-rim)" stroke-width="1"/>
+  <!-- Architectural R pillar + curve (platinum grey) -->
+  <path d="M17.5 46V19.5C17.5 18.4 18.4 17.5 19.5 17.5H29C34.2 17.5 37.8 20.6 37.8 25.4C37.8 29.8 34.7 32.8 29.8 33.2H22.8V46"
+        stroke="url(#rv-silver)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Precision V trajectory chevron (electric blue) -->
+  <path d="M27.8 32.6L37.4 45.5C38 46.3 39.2 46.2 39.7 45.3L48.6 25.2"
+        stroke="url(#rv-blue)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Beacon node -->
+  <circle cx="49.2" cy="20.2" r="3.4" fill="#93c5fd"/>
+  <circle cx="49.2" cy="20.2" r="6" fill="#3b82f6" fill-opacity="0.22"/>
+</svg>

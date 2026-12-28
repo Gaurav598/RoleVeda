@@ -1,0 +1,26 @@
+name: roleveda
+
+services:
+  roleveda:
+    build:
+      context: .
+      dockerfile: Dockerfile.roleveda
+    image: roleveda:local
+    container_name: roleveda-dashboard
+    # Published strictly to Windows host loopback (127.0.0.1 ONLY — zero LAN exposure).
+    ports:
+      - "127.0.0.1:3847:3848"
+    volumes:
+      - roleveda-data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+      - ROLEVEDA_LOCAL_AUTO_SESSION=1
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+
+volumes:
+  roleveda-data:

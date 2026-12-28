@@ -1,0 +1,4 @@
+Alex Morgan
+Email: alex.morgan@example.com
+CGPA: 3.4/4.0
+Education: B.S. in Computer Science, State University (2015-2019)

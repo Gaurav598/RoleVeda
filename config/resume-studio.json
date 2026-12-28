@@ -1,0 +1,142 @@
+{
+  "studio_version": "1.0.0",
+  "prompt_version": "1.0.0",
+  "default_template": "ats-classic",
+  "default_variant": "software-engineer",
+  "default_page_format": "A4",
+  "default_max_pages": 1,
+  "export_formats": {
+    "pdf": true,
+    "html": true,
+    "json": true,
+    "markdown": true,
+    "docx": false,
+    "docx_reason": "Deferred: no reviewed DOCX dependency installed; editable HTML, structured JSON, Markdown, and PDF are provided."
+  },
+  "templates": {
+    "ats-classic": {
+      "version": "1.0.0",
+      "name": "ATS Classic",
+      "description": "Single-column conservative layout with standard headings and system sans-serif typography."
+    },
+    "modern-professional": {
+      "version": "1.0.0",
+      "name": "Modern Professional",
+      "description": "Clean modern hierarchy using bundled DM Sans & Space Grotesk (SIL OFL 1.1) with restrained navy accents."
+    },
+    "technical-engineer": {
+      "version": "1.0.0",
+      "name": "Technical Engineer",
+      "description": "Skills-and-projects-forward single-column engineering layout optimized for readability and scanning."
+    }
+  },
+  "default_variants": [
+    {
+      "variant_id": "software-engineer",
+      "name": "Software Engineer",
+      "target_role": "Software Engineer",
+      "template_id": "ats-classic",
+      "max_pages": 1,
+      "section_order": ["summary", "skills", "experience", "projects", "education", "certifications", "open_source", "achievements"],
+      "priority_skills": ["JavaScript", "TypeScript", "Python", "SQL", "Git"],
+      "selected_experience_ids": [],
+      "selected_project_ids": [],
+      "version": 1
+    },
+    {
+      "variant_id": "backend-engineer",
+      "name": "Backend Engineer",
+      "target_role": "Backend Engineer",
+      "template_id": "technical-engineer",
+      "max_pages": 1,
+      "section_order": ["summary", "skills", "experience", "projects", "education", "open_source", "certifications", "achievements"],
+      "priority_skills": ["Node.js", "TypeScript", "PostgreSQL", "REST API", "Docker"],
+      "selected_experience_ids": [],
+      "selected_project_ids": [],
+      "version": 1
+    },
+    {
+      "variant_id": "full-stack-engineer",
+      "name": "Full Stack Engineer",
+      "target_role": "Full Stack Engineer",
+      "template_id": "modern-professional",
+      "max_pages": 1,
+      "section_order": ["summary", "skills", "experience", "projects", "education", "certifications", "open_source", "achievements"],
+      "priority_skills": ["React", "TypeScript", "Node.js", "PostgreSQL", "HTML", "CSS"],
+      "selected_experience_ids": [],
+      "selected_project_ids": [],
+      "version": 1
+    },
+    {
+      "variant_id": "platform-infrastructure",
+      "name": "Platform / Infrastructure Engineer",
+      "target_role": "Platform Engineer",
+      "template_id": "technical-engineer",
+      "max_pages": 1,
+      "section_order": ["summary", "skills", "experience", "projects", "certifications", "education", "open_source", "achievements"],
+      "priority_skills": ["Linux", "Docker", "Kubernetes", "Terraform", "AWS"],
+      "selected_experience_ids": [],
+      "selected_project_ids": [],
+      "version": 1
+    },
+    {
+      "variant_id": "devops-cloud",
+      "name": "DevOps / Cloud Engineer",
+      "target_role": "DevOps Engineer",
+      "template_id": "technical-engineer",
+      "max_pages": 1,
+      "section_order": ["summary", "skills", "certifications", "experience", "projects", "education", "open_source", "achievements"],
+      "priority_skills": ["Docker", "Kubernetes", "CI/CD", "AWS", "Linux", "Terraform"],
+      "selected_experience_ids": [],
+      "selected_project_ids": [],
+      "version": 1
+    },
+    {
+      "variant_id": "ai-ml-engineer",
+      "name": "AI / ML Engineer",
+      "target_role": "AI/ML Engineer",
+      "template_id": "modern-professional",
+      "max_pages": 1,
+      "section_order": ["summary", "skills", "projects", "experience", "education", "open_source", "certifications", "achievements"],
+      "priority_skills": ["Python", "SQL", "FastAPI", "Docker", "Git"],
+      "selected_experience_ids": [],
+      "selected_project_ids": [],
+      "version": 1
+    },
+    {
+      "variant_id": "internship-graduate",
+      "name": "Internship / Graduate Engineer",
+      "target_role": "Software Engineering Intern",
+      "template_id": "ats-classic",
+      "max_pages": 1,
+      "section_order": ["summary", "education", "skills", "projects", "experience", "open_source", "certifications", "achievements"],
+      "priority_skills": ["JavaScript", "TypeScript", "Python", "SQL", "Git"],
+      "selected_experience_ids": [],
+      "selected_project_ids": [],
+      "version": 1
+    }
+  ],
+  "ai": {
+    "model": "ornith-1.5:9b",
+    "num_ctx": 8192,
+    "max_output_tokens": 2048,
+    "timeout_ms": 120000,
+    "think_for_complex": true,
+    "unload_after_use": true
+  },
+  "forbidden_generic_phrases": [
+    "hardworking and passionate",
+    "results-driven self-starter",
+    "dynamic team player",
+    "detail-oriented professional",
+    "proven track record",
+    "go-getter",
+    "think outside the box",
+    "synergy",
+    "wears many hats",
+    "passionate coder",
+    "ninja",
+    "rockstar",
+    "guru"
+  ]
+}

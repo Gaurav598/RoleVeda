@@ -1,0 +1,204 @@
+{
+  "schema_version": 2,
+  "label": "Synthetic Phase 4 Matching Candidate (Fictional)",
+  "facts": [
+    {
+      "category": "personal",
+      "field_key": "email",
+      "value": "fictional.candidate@example.invalid",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "fictional.candidate@example.invalid",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "personal",
+      "field_key": "city",
+      "value": "Bengaluru",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "Bengaluru, India",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "education",
+      "field_key": "degree",
+      "value": "B.Tech in Computer Science",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "B.Tech in Computer Science",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "education",
+      "field_key": "expected_graduation",
+      "value": "2026",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "Expected graduation 2026",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "experience",
+      "field_key": "internship_backend",
+      "value": "Backend Engineering Intern at FictionalPay (6 months) using Node.js, TypeScript, and PostgreSQL",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "Backend Engineering Intern at FictionalPay",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "eligibility",
+      "field_key": "total_years_experience",
+      "value": "1 year of experience",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "1 year of experience",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "eligibility",
+      "field_key": "work_auth_india",
+      "value": "Authorized to work in India",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "Authorized to work in India",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "eligibility",
+      "field_key": "work_auth_us",
+      "value": "Not authorized in US; requires sponsorship in US",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "Requires sponsorship in US",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "skill",
+      "field_key": "skill_js",
+      "value": "JS",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "JS",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "skill",
+      "field_key": "skill_ts",
+      "value": "TS",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "TS",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "skill",
+      "field_key": "skill_node",
+      "value": "Node",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "Node",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "skill",
+      "field_key": "skill_pg",
+      "value": "PostgreSQL",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "PostgreSQL",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "skill",
+      "field_key": "skill_docker",
+      "value": "Docker",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "Docker",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "skill",
+      "field_key": "skill_aws",
+      "value": "AWS",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "AWS",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "skill",
+      "field_key": "pending_rust",
+      "value": "Rust",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "Rust",
+      "origin": "ai_extracted",
+      "verification_status": "pending_review"
+    },
+    {
+      "category": "skill",
+      "field_key": "rejected_k8s",
+      "value": "Kubernetes",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "Kubernetes",
+      "origin": "user_manual",
+      "verification_status": "rejected"
+    },
+    {
+      "category": "project",
+      "field_key": "project_task_api",
+      "value": "TaskFlow REST API built with Node.js, Express, PostgreSQL, and Docker",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "TaskFlow REST API",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "preference",
+      "field_key": "preferred_role",
+      "value": "Backend Engineer",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "Backend Engineer",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "preference",
+      "field_key": "work_mode",
+      "value": "hybrid",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "hybrid",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "preference",
+      "field_key": "work_mode_remote",
+      "value": "remote",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "remote",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "preference",
+      "field_key": "employment_type",
+      "value": "full_time",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "full_time",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    },
+    {
+      "category": "preference",
+      "field_key": "employment_type_intern",
+      "value": "internship",
+      "source_document": "synthetic-resume.md",
+      "supporting_excerpt": "internship",
+      "origin": "user_manual",
+      "verification_status": "verified"
+    }
+  ]
+}

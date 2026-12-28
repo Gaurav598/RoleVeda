@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" fill="none" role="img" aria-label="RoleVeda">
+  <defs>
+    <linearGradient id="b-canvas" x1="0" y1="0" x2="640" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141821"/>
+      <stop offset="100%" stop-color="#0b0d12"/>
+    </linearGradient>
+    <radialGradient id="b-glow" cx="14%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="b-silver" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <linearGradient id="b-blue" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="639" height="119" rx="18" fill="url(#b-canvas)" stroke="#262f3f"/>
+  <rect x="0.5" y="0.5" width="639" height="119" rx="18" fill="url(#b-glow)"/>
+  <g transform="translate(32, 26) scale(1.06)">
+    <rect x="2" y="2" width="60" height="60" rx="15" fill="#12161f" stroke="#334155" stroke-width="1.2"/>
+    <path d="M17.5 46V19.5C17.5 18.4 18.4 17.5 19.5 17.5H29C34.2 17.5 37.8 20.6 37.8 25.4C37.8 29.8 34.7 32.8 29.8 33.2H22.8V46"
+          stroke="url(#b-silver)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M27.8 32.6L37.4 45.5C38 46.3 39.2 46.2 39.7 45.3L48.6 25.2"
+          stroke="url(#b-blue)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="49.2" cy="20.2" r="3.4" fill="#93c5fd"/>
+  </g>
+  <text x="122" y="64" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="38" font-weight="700" letter-spacing="-1" fill="#f1f5f9">Role<tspan fill="#60a5fa">Veda</tspan></text>
+  <text x="124" y="88" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="1.4" fill="#8b9ab0">LOCAL-FIRST CAREER COMMAND CENTER</text>
+</svg>

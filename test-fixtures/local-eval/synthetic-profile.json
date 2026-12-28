@@ -1,0 +1,54 @@
+{
+  "id": "synthetic-alex-morgan",
+  "label": "Alex Morgan (fictional synthetic test profile)",
+  "location": "Austin, TX, USA",
+  "yearsExperience": 4,
+  "education": "B.S. in Computer Science, State University (2019)",
+  "workAuthorization": {
+    "authorizedCountries": ["US"],
+    "notAuthorizedCountries": ["EU", "UK"],
+    "requiresSponsorship": []
+  },
+  "skills": [
+    {
+      "id": "ev-1",
+      "name": "TypeScript & Node.js",
+      "level": "direct",
+      "evidence": "Built REST APIs handling ~200 req/s for an internal inventory tool at Northstar Logistics (2021-2025)."
+    },
+    {
+      "id": "ev-2",
+      "name": "PostgreSQL",
+      "level": "direct",
+      "evidence": "Designed relational schemas, migrations, and read indexes for order tracking (~5M rows)."
+    },
+    {
+      "id": "ev-3",
+      "name": "Docker",
+      "level": "direct",
+      "evidence": "Containerized staging and production API deployments using multi-stage Docker builds."
+    },
+    {
+      "id": "ev-4",
+      "name": "Automated Testing",
+      "level": "direct",
+      "evidence": "Wrote unit and integration tests with Node's test runner, increasing critical-path coverage from 35% to 78%."
+    },
+    {
+      "id": "ev-5",
+      "name": "Python",
+      "level": "partial",
+      "evidence": "Used briefly for a one-off CSV data-cleanup script in 2022 (no production Python services)."
+    }
+  ],
+  "excludedSkills": [
+    "Kubernetes",
+    "Terraform",
+    "Rust",
+    "Go",
+    "GraphQL",
+    "AWS Lambda",
+    "Team management",
+    "Machine learning"
+  ]
+}

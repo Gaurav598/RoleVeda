@@ -1,0 +1,29 @@
+# RoleVeda — Minimal Secure Local Dashboard Container
+# Runs strictly as non-root `node`, zero cloud API keys, zero CLI spawning.
+FROM node:24-slim
+
+ENV NODE_ENV=production \
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+
+COPY lib ./lib
+COPY providers ./providers
+COPY scripts ./scripts
+COPY config ./config
+COPY dashboard-ui ./dashboard-ui
+COPY fonts ./fonts
+COPY web/src/lib/origin-guard.mjs ./web/src/lib/origin-guard.mjs
+COPY application-answers.mjs ats-vendor.mjs browser-extract.mjs cv-lexicons.mjs himalayas-posting.mjs jd-similarity.mjs keyword-match.mjs liveness-api.mjs liveness-browser.mjs liveness-core.mjs path-resolver.mjs posting-guard.mjs robots-check.mjs skill-extract.mjs tracker-parse.mjs url-key.mjs user-agent.mjs verify-ats.mjs verify-cv-facts.mjs ./
+
+RUN mkdir -p /app/data/knowledge-base /app/data/jobs /app/data/documents /app/data/applications /app/data/dashboard \
+    && chown -R node:node /app/data
+
+USER node
+
+EXPOSE 3848
+
+CMD ["node", "scripts/docker-entry.mjs"]

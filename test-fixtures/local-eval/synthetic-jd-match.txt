@@ -1,0 +1,15 @@
+Role: Senior Backend Engineer
+Company: HarborGrid Systems (fictional)
+Location: Austin, TX (Hybrid - 3 days in office)
+Salary: $140,000 - $160,000 USD
+
+Requirements:
+- 4+ years of backend engineering experience
+- US work authorization required
+- Strong proficiency in TypeScript and Node.js
+- Production experience with PostgreSQL schema design and indexing
+- Experience with Docker and automated testing
+
+Nice to have:
+- Experience with Kubernetes
+- Familiarity with GraphQL APIs

@@ -1,0 +1,475 @@
+# RoleVeda — Job Source Registry
+#
+# Reviewed subset of bundled Career-Ops providers (209 modules inspected by header/contract).
+# Rule: A provider module existing in providers/ NEVER enables it automatically.
+# Only sources explicitly listed with `enabled: true` are scanned by default.
+# Runtime enable/disable toggles and scan timestamps persist in:
+#   data/jobs/state/sources-state.json (gitignored)
+
+schema_version: 1
+
+global_policy:
+  max_concurrent_providers: 2
+  default_timeout_ms: 15000
+  max_response_bytes: 5242880 # 5 MiB cap for discovery responses
+  max_redirects: 5
+  https_only: true
+  respect_robots_txt: true
+  allow_browser_scraping: false
+  allow_ai_extraction: false
+  allow_dns_cache_bypass: false
+
+sources:
+  # ---------------------------------------------------------------------------
+  # DEFAULT ENABLED — Reviewed zero-auth public JSON APIs (small initial set)
+  # ---------------------------------------------------------------------------
+  - id: remotive
+    display_name: Remotive Remote Jobs API
+    provider: remotive
+    source_type: public_job_board_api
+    enabled: false
+    supported_locations: [Remote, Worldwide, India-eligible remote]
+    supported_role_categories: [software_engineering, backend, full_stack, devops, internships]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 6
+      min_interval_ms: 2000
+      max_pages: 1
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: disabled_robots_disallowed
+    config:
+      max_pages: 1
+    notes: "Live smoke test (2026-12-28): remotive.com/robots.txt disallows /api/remote-jobs for career-ops. Disabled by default to respect robots.txt."
+
+  - id: arbeitnow
+    display_name: Arbeitnow Job Board API
+    provider: arbeitnow
+    source_type: public_job_board_api
+    enabled: true
+    supported_locations: [Remote, International, Europe, Worldwide]
+    supported_role_categories: [software_engineering, backend, full_stack, internships]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 12
+      min_interval_ms: 1000
+      max_pages: 1
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_public_api
+    config:
+      max_pages: 1
+    notes: "Public JSON feed (https://www.arbeitnow.com/api/job-board-api). Capped to 1 page (100 rows) per scan by default."
+
+  - id: jobicy
+    display_name: Jobicy Remote Engineering Feed
+    provider: jobicy
+    source_type: public_job_board_api
+    enabled: true
+    supported_locations: [Remote, Worldwide, APAC, India-eligible remote]
+    supported_role_categories: [software_engineering, backend, full_stack, data_engineering]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 4
+      min_interval_ms: 1500
+      max_pages: 1
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_public_api
+    config:
+      industry: engineering
+      max_pages: 1
+    notes: "Official public JSON feed (https://jobicy.com/api/v2/remote-jobs). Fair-use: <=1 pass/hour. Capped to 1 page (<=100 rows)."
+
+  # ---------------------------------------------------------------------------
+  # REVIEWED — DISABLED BY DEFAULT (enable explicitly via jobs-cli sources enable)
+  # ---------------------------------------------------------------------------
+  - id: instahyre
+    display_name: Instahyre India Tech Board
+    provider: instahyre
+    source_type: public_job_board_api
+    enabled: false
+    supported_locations: [India, Bengaluru, Hyderabad, Pune, Mumbai, Delhi NCR, Chennai, Remote]
+    supported_role_categories: [software_engineering, backend, full_stack, frontend, internships]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 12
+      min_interval_ms: 1500
+      max_pages: 2
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_disabled_by_default
+    config:
+      max_pages: 2
+    notes: "India-focused public API (/api/v1/job_search). List payload omits description & posted_at; verify terms/robots before enabling."
+
+  - id: internshala
+    display_name: Internshala Jobs (India)
+    provider: internshala
+    source_type: public_job_board_html_fragment
+    enabled: false
+    supported_locations: [India, Bengaluru, Hyderabad, Pune, Mumbai, Delhi NCR, Remote]
+    supported_role_categories: [software_engineering, backend, full_stack, entry_level]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 6
+      min_interval_ms: 5000
+      max_pages: 2
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_disabled_by_default
+    config:
+      max_pages: 2
+      searchKeywords: software-development
+    notes: "Reads /jobs_ajax/ HTML fragments (note: /internships_ajax/ is out of scope in bundled provider). robots.txt Crawl-delay 1s-5s."
+
+  - id: himalayas
+    display_name: Himalayas Remote Jobs API
+    provider: himalayas
+    source_type: public_job_board_api
+    enabled: false
+    supported_locations: [Remote, Worldwide, India]
+    supported_role_categories: [software_engineering, backend, full_stack, internships]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 12
+      min_interval_ms: 1000
+      max_pages: 2
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_disabled_by_default
+    config:
+      max_pages: 2
+    notes: "Zero-auth public API (https://himalayas.app/jobs/api). Disabled until user opts in."
+
+  - id: remoteok
+    display_name: RemoteOK Public JSON Feed
+    provider: remoteok
+    source_type: public_job_board_api
+    enabled: false
+    supported_locations: [Remote, Worldwide]
+    supported_role_categories: [software_engineering, backend, full_stack]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 4
+      min_interval_ms: 2000
+      max_pages: 1
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_disabled_by_default
+    config:
+      max_pages: 1
+    notes: "Single-request JSON feed (https://remoteok.com/api). Note ToS link-back requirement if ever republished (private local use only)."
+
+  - id: hackernews
+    display_name: HN Who Is Hiring (Algolia API)
+    provider: hackernews
+    source_type: public_job_board_api
+    enabled: false
+    supported_locations: [Remote, Global, India]
+    supported_role_categories: [software_engineering, backend, full_stack, internships]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 10
+      min_interval_ms: 1000
+      max_pages: 1
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_disabled_by_default
+    config:
+      max_pages: 1
+    notes: "Uses public hn.algolia.com API for monthly whoishiring thread. Free-form comments yield noisier fields."
+
+  - id: weworkremotely
+    display_name: We Work Remotely RSS Feed
+    provider: weworkremotely
+    source_type: public_job_board_rss
+    enabled: false
+    supported_locations: [Remote, Worldwide]
+    supported_role_categories: [software_engineering, backend, full_stack]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 6
+      min_interval_ms: 2000
+      max_pages: 1
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_disabled_by_default
+    config:
+      max_pages: 1
+    notes: "Public RSS XML feed (https://weworkremotely.com/remote-jobs.rss). Parsed in-process without XML dependencies."
+
+  - id: wellfound
+    display_name: Wellfound Search Pages
+    provider: wellfound
+    source_type: public_job_board_html
+    enabled: false
+    supported_locations: [India, Bengaluru, Remote, Global]
+    supported_role_categories: [software_engineering, backend, full_stack, internships]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 6
+      min_interval_ms: 2000
+      max_pages: 1
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: needs_manual_review
+    config: {}
+    notes: "Requires explicit wellfound.roles/locations filter block. Kept disabled until user reviews robots.txt/terms."
+
+  # ---------------------------------------------------------------------------
+  # PUBLIC ATS TEMPLATES (single-company; require user-supplied careers_url/api)
+  # ---------------------------------------------------------------------------
+  - id: greenhouse-template
+    display_name: Greenhouse Public Board (User URL Template)
+    provider: greenhouse
+    source_type: company_ats_api
+    enabled: false
+    supported_locations: [Company-dependent, India, Remote, Global]
+    supported_role_categories: [software_engineering, backend, full_stack, internships]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 20
+      min_interval_ms: 1000
+      max_pages: 1
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_template_needs_company_url
+    config:
+      careers_url: ""
+    notes: "Set config.careers_url (e.g. https://job-boards.greenhouse.io/<company>) in data/jobs/state/sources-state.json before enabling."
+
+  - id: lever-template
+    display_name: Lever Public Postings (User URL Template)
+    provider: lever
+    source_type: company_ats_api
+    enabled: false
+    supported_locations: [Company-dependent, India, Remote, Global]
+    supported_role_categories: [software_engineering, backend, full_stack, internships]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 20
+      min_interval_ms: 1000
+      max_pages: 1
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_template_needs_company_url
+    config:
+      careers_url: ""
+    notes: "Set config.careers_url (https://jobs.lever.co/<company>) before enabling."
+
+  - id: ashby-template
+    display_name: Ashby Public Posting API (User URL Template)
+    provider: ashby
+    source_type: company_ats_api
+    enabled: false
+    supported_locations: [Company-dependent, India, Remote, Global]
+    supported_role_categories: [software_engineering, backend, full_stack, internships]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 10
+      min_interval_ms: 2000
+      max_pages: 1
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_template_needs_company_url
+    config:
+      careers_url: ""
+    notes: "Set config.careers_url (https://jobs.ashbyhq.com/<company>) before enabling."
+
+  - id: smartrecruiters-template
+    display_name: SmartRecruiters Public API (User URL Template)
+    provider: smartrecruiters
+    source_type: company_ats_api
+    enabled: false
+    supported_locations: [Company-dependent, India, Remote, Global]
+    supported_role_categories: [software_engineering, backend, full_stack, internships]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 12
+      min_interval_ms: 1000
+      max_pages: 2
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_template_needs_company_url
+    config:
+      careers_url: ""
+    notes: "Set config.careers_url (https://careers.smartrecruiters.com/<company>) before enabling."
+
+  - id: recruitee-template
+    display_name: Recruitee Public Offers API (User URL Template)
+    provider: recruitee
+    source_type: company_ats_api
+    enabled: false
+    supported_locations: [Company-dependent, Remote, Global]
+    supported_role_categories: [software_engineering, backend, full_stack, internships]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 12
+      min_interval_ms: 1000
+      max_pages: 1
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_template_needs_company_url
+    config:
+      careers_url: ""
+    notes: "Set config.careers_url (https://<company>.recruitee.com) before enabling."
+
+  - id: keka-template
+    display_name: Keka India Employer Careers (User URL Template)
+    provider: keka
+    source_type: company_ats_api
+    enabled: false
+    supported_locations: [India, Remote]
+    supported_role_categories: [software_engineering, backend, full_stack, internships]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 12
+      min_interval_ms: 1500
+      max_pages: 1
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_template_needs_company_url
+    config:
+      careers_url: ""
+    notes: "Common India mid-size employer ATS. Set https://<tenant>.keka.com/careers before enabling."
+
+  - id: darwinbox-template
+    display_name: Darwinbox India Employer Careers (User URL Template)
+    provider: darwinbox
+    source_type: company_ats_api
+    enabled: false
+    supported_locations: [India, Remote]
+    supported_role_categories: [software_engineering, backend, full_stack, internships]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 10
+      min_interval_ms: 1500
+      max_pages: 2
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_template_needs_company_url
+    config:
+      careers_url: ""
+    notes: "Common India enterprise HR/ATS. Set https://<tenant>.darwinbox.in/ms/candidatev2/<companyId>/careers before enabling."
+
+  - id: zoho-recruit-template
+    display_name: Zoho Recruit Employer Careers (User URL Template)
+    provider: zoho-recruit
+    source_type: company_ats_html
+    enabled: false
+    supported_locations: [India, Remote, Global]
+    supported_role_categories: [software_engineering, backend, full_stack, internships]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 10
+      min_interval_ms: 1500
+      max_pages: 1
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_template_needs_company_url
+    config:
+      careers_url: ""
+    notes: "Supports .in / .com Zoho Recruit tenant sites (https://<tenant>.zohorecruit.in/jobs/Careers)."
+
+  # ---------------------------------------------------------------------------
+  # BUILT-IN NON-SCHEDULED INGESTION SOURCES
+  # ---------------------------------------------------------------------------
+  - id: manual-url
+    display_name: User-Supplied Individual Job URL
+    provider: builtin_url_import
+    source_type: user_supplied_url
+    enabled: true
+    supported_locations: [Any public non-blocked host]
+    supported_role_categories: [all]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 10
+      min_interval_ms: 1500
+      max_pages: 1
+    respect_robots: true
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_user_initiated
+    notes: "Invoked only via `jobs-cli job import <url>`. SSRF-guarded, HTTPS-only, robots-checked."
+
+  - id: local-file
+    display_name: Local CSV/JSON/JSONL Job Import
+    provider: builtin_file_import
+    source_type: local_file_import
+    enabled: true
+    supported_locations: [Any]
+    supported_role_categories: [all]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 60
+      min_interval_ms: 0
+      max_pages: 1
+    respect_robots: false
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_local_only
+    notes: "Invoked only via `jobs-cli job import-file <file>`. Zero network access."
+
+  - id: manual-entry
+    display_name: Manual Job Entry
+    provider: builtin_manual
+    source_type: manual_entry
+    enabled: true
+    supported_locations: [Any]
+    supported_role_categories: [all]
+    auth_required: false
+    rate_limit:
+      requests_per_minute: 60
+      min_interval_ms: 0
+      max_pages: 1
+    respect_robots: false
+    last_successful_scan: null
+    last_error: null
+    trust_status: reviewed_local_only
+    notes: "Invoked only via `jobs-cli job add`. Zero network access."
+
+# -----------------------------------------------------------------------------
+# EXPLICITLY BLOCKED / RETIRED PROVIDERS (cannot be enabled by CLI)
+# -----------------------------------------------------------------------------
+blocked_sources:
+  - id: local-parser
+    reason: "CO-HIGH-2: resolveAllowedPath() permits executing arbitrary files inside PROJECT_ROOT. Must remain disabled until remediated and tested."
+  - id: career-ops-index
+    reason: "Maintainer-hosted external Career-Ops Map service (mcp.career-ops.org) — excluded by local-first policy."
+  - id: themuse
+    reason: "Upstream retired (#8269): Cloudflare managed challenge (HTTP 403)."
+  - id: echojobs
+    reason: "Upstream retired (#2976): public feed closed."
+  - id: jobvite
+    reason: "Upstream retired or blocked — verify before ever considering."
+  - id: pageup
+    reason: "Upstream retired or unavailable — verify before ever considering."
+  - id: torre
+    reason: "Upstream retired (#4859): public search endpoint removed."
+  - id: linkedin
+    reason: "Direct scraping prohibited by policy & ToS. Use manual links or permitted exports only."
+  - id: glassdoor
+    reason: "Direct scraping prohibited (anti-bot/auth gates)."
+  - id: indeed
+    reason: "Direct scraping prohibited (anti-bot/auth gates)."
+  - id: naukri
+    reason: "Direct scraping prohibited (anti-bot/auth gates)."
